@@ -6,6 +6,9 @@
   "observability": {
     "enabled": true
   },
+  "vars": {
+    "GREYSLATE_EDITOR_EMAILS": "tejas@greyslate.co.in,sharan@greyslate.co.in,varshamoga111@gmail.com"
+  },
   "d1_databases": [
     {
       "binding": "DB",
