@@ -11,7 +11,7 @@ Architecture portfolio, project journal, and protected studio editor. The app ru
 - **Source and CI:** GitHub Actions
 - **Domain and TLS:** Cloudflare custom domain
 
-The public portfolio remains open. Cloudflare Access must protect `/studio-editor*` and `/api/editor*`. The Worker reads the authenticated Access identity and allows edits only when it matches the `GREYSLATE_EDITOR_EMAIL` secret.
+The public portfolio remains open. Cloudflare Access must protect `/studio-editor*` and `/api/editor*`. The Worker reads the authenticated Access identity and allows edits only when it appears in the comma-separated `GREYSLATE_EDITOR_EMAILS` secret.
 
 ## Local development
 
@@ -49,7 +49,7 @@ Apply the schema and deploy:
 ```sh
 npm run db:migrate:remote
 npm run deploy
-npx wrangler secret put GREYSLATE_EDITOR_EMAIL
+npx wrangler secret put GREYSLATE_EDITOR_EMAILS
 ```
 
 Enter the approved editor email when prompted. Secrets and `.dev.vars` must never be committed.

@@ -1,2 +1,2 @@
-GREYSLATE_EDITOR_EMAIL=editor@greyslate.local
+GREYSLATE_EDITOR_EMAILS=editor@greyslate.local,second-editor@greyslate.local
 GREYSLATE_LOCAL_EDITOR_EMAIL=editor@greyslate.local

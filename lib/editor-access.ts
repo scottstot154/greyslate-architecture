@@ -6,7 +6,7 @@ const ACCESS_EMAIL_HEADER = "x-greyslate-access-email";
 
 export async function getEditorAccess(requestHeaders?: Headers) {
   const currentHeaders = requestHeaders ?? await headers();
-  return evaluateEditorAccess(env.GREYSLATE_EDITOR_EMAIL, currentHeaders.get(ACCESS_EMAIL_HEADER));
+  return evaluateEditorAccess(env.GREYSLATE_EDITOR_EMAILS, currentHeaders.get(ACCESS_EMAIL_HEADER));
 }
 
 export async function guardEditorWrite(request: Request) {

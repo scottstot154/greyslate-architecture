@@ -21,7 +21,7 @@ Replace the all-zero D1 `database_id` in `wrangler.json` with the returned UUID.
 npm run check
 npm run db:migrate:remote
 npm run deploy
-npx wrangler secret put GREYSLATE_EDITOR_EMAIL
+npx wrangler secret put GREYSLATE_EDITOR_EMAILS
 ```
 
 Set the secret to the exact email address that should manage the portfolio. Test the temporary `workers.dev` deployment before connecting the domain.
@@ -45,7 +45,7 @@ Create an **Allow** policy for the exact editor email. One-time PIN is sufficien
 
 The public homepage, project pages, `/media/*`, and static assets must remain outside Access. After the custom domain is working, disable the public `workers.dev` route or protect matching editor paths there too. Otherwise that alternate hostname could bypass the custom-domain Access policy.
 
-The application also compares the Access identity with `GREYSLATE_EDITOR_EMAIL`. Both controls must agree.
+The application also compares the Access identity with the comma-separated `GREYSLATE_EDITOR_EMAILS` allowlist. Both controls must agree.
 
 ## 5. Configure GitHub deployment
 

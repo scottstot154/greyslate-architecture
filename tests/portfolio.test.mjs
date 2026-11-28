@@ -54,6 +54,10 @@ test("studio access requires the configured Cloudflare Access identity", () => {
   assert.deepEqual(evaluateEditorAccess("Owner@Example.com ", " owner@example.com"), {
     configured: true, signedIn: true, allowed: true,
   });
+  assert.equal(evaluateEditorAccess(
+    "owner@example.com, second@example.com",
+    "second@example.com",
+  ).allowed, true);
   assert.equal(evaluateEditorAccess("owner@example.com", "visitor@example.com").allowed, false);
   assert.equal(evaluateEditorAccess("owner@example.com", null).allowed, false);
 });

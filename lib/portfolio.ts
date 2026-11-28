@@ -86,7 +86,7 @@ export type Photo = z.infer<typeof imageSchema>;
 export type Studio = z.infer<typeof studioSchema>;
 export type ProjectEntry = { project: Project; published: boolean; updatedAt: string | null };
 
-export const defaultStudio: Studio = { email: "", location: "", showSamples: true };
+export const defaultStudio: Studio = { email: "info@greyslate.co.in", location: "", showSamples: true };
 export const demoCredit = "AI-generated illustration";
 
 function sample(name: string, alt: string): Photo {
