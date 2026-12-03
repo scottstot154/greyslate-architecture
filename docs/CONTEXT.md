@@ -9,11 +9,11 @@ A public-facing record of an architecture commission or design engagement, cover
 _Avoid_: Portfolio item, job, work
 
 **Prospective Client**:
-A visitor who is evaluating whether to hire the firm, including residential clients, commercial or institutional clients, and developers.
+A visitor who is evaluating whether to hire the firm, including residential clients, commercial or hospitality clients, and developers.
 _Avoid_: User, lead, audience
 
 **Project Category**:
-The primary public grouping used to sort and browse Projects: Residential, Commercial, Institutional, Interiors, Renovation, or Master Planning.
+The primary public grouping used to sort and browse Projects: Residential, Commercial, Hospitality, Interiors, Renovation, or Master Planning.
 _Avoid_: Type, sector, service category
 
 **Project Stage**:

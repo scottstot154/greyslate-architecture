@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const categories = ["Residential", "Commercial", "Institutional", "Interiors", "Renovation", "Master Planning"] as const;
+export const categories = ["Residential", "Commercial", "Hospitality", "Interiors", "Renovation", "Master Planning"] as const;
 export const stages = ["Concept", "Design Development", "Approvals", "Construction", "Completed"] as const;
 export const imageKinds = ["Photograph", "Site photograph", "Rendering", "Drawing"] as const;
 
@@ -112,7 +112,7 @@ export const samples: Project[] = [
     gallery: [], updates: [], featured: false, demo: true,
   },
   {
-    slug: "the-learning-court", title: "The Learning Court", category: "Institutional", stage: "Construction",
+    slug: "the-learning-court", title: "The Learning Court", category: "Hospitality", stage: "Construction",
     location: "Mysuru", year: "2026", scope: "Campus architecture",
     summary: "A learning pavilion that opens into a sequence of outdoor classrooms and shaded gathering spaces.",
     story: "The project uses the covered walkway as its organizing element. Rather than treating circulation as leftover space, the plan widens it in places for pin-up walls, group work and informal conversation. Brick and timber carry through from inside to out.",

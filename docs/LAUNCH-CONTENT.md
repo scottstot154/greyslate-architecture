@@ -13,4 +13,4 @@ The first look uses illustrative projects and AI-generated photography. Replace 
 | Renovations | At least one matched pair: same space and viewpoint before work and after completion, with descriptions and credits | More matching pairs and a note about what was retained or changed |
 | Editorial ownership | Studio editor's ChatGPT sign-in email, approver and who handles photo rights | Update cadence and a backup editor |
 
-Choose one project for the homepage. Include work that speaks to residential and commercial or institutional prospects where the portfolio supports it. Do not include private addresses, client names, plans or site images without permission.
+Choose one project for the homepage. Include work that speaks to residential and commercial or hospitality prospects where the portfolio supports it. Do not include private addresses, client names, plans or site images without permission.
