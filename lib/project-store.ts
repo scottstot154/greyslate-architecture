@@ -4,6 +4,12 @@ import { getDb } from "../db";
 import { projects, settings } from "../db/schema";
 import { defaultStudio, samples, type Project, type ProjectEntry, type Studio } from "./portfolio";
 
+function normalizeStoredProject(project: Project): Project {
+  return (project.category as string) === "Institutional"
+    ? {...project, category: "Hospitality"}
+    : project;
+}
+
 export async function loadPortfolio() {
   const [stored, studio] = await Promise.all([loadEntries(), loadStudio()]);
   const visible = stored.filter((item) => item.published && (studio.showSamples || !item.project.demo));
@@ -14,7 +20,11 @@ export async function loadEntries(): Promise<ProjectEntry[]> {
   const saved = env.DB ? await getDb().select().from(projects).orderBy(desc(projects.updatedAt)).all() : [];
   const assigned = new Set(saved.map(({slug}) => slug));
   return [
-    ...saved.map(({content, published, updatedAt}) => ({project: content, published, updatedAt})),
+    ...saved.map(({content, published, updatedAt}) => ({
+      project: normalizeStoredProject(content),
+      published,
+      updatedAt,
+    })),
     ...samples.filter(({slug}) => !assigned.has(slug)).map((project) => ({project, published: true, updatedAt: null})),
   ];
 }
