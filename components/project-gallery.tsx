@@ -15,7 +15,6 @@ export default function ProjectGallery({photos}: {photos: Photo[]}) {
         <button type="button" className="gallery-open" onClick={() => {setIndex(i); dialog.current?.showModal();}} aria-label={`Enlarge image: ${photo.alt}`}>
           <img src={photo.src} alt={photo.alt} loading="lazy"/><span><Maximize2 size={17}/></span>
         </button>
-        <figcaption>{[photo.kind, photo.credit].filter(Boolean).join(" / ")}</figcaption>
       </figure>)}
     </div>
     <dialog ref={dialog} className="lightbox" aria-label="Project image" onKeyDown={(event) => {

@@ -20,9 +20,8 @@ export default async function Home() {
         <div className="hero-shade"/>
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow"><span/> INDEPENDENT DESIGN STUDIO</p>
             <h1 id="hero-title">GreySlate<br/>Architecture</h1>
-            <p>Architecture, interiors and adaptive reuse, from the first sketch to the finished space.</p>
+            <p>Architecture, interiors and master planning, from the first sketch to the finished space.</p>
             <a className="button button-primary" href="#projects">Explore projects</a>
           </div>
           {featured && <a className="hero-caption" href={`/projects/${featured.slug}`}>

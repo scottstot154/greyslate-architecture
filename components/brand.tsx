@@ -4,7 +4,7 @@ import type { Studio } from "../lib/portfolio";
 export function Brand() {
   return <a className="brand" href="/" aria-label="GreySlate home">
     <img src="/images/greyslate-logo.png" alt="" width={1600} height={357}/>
-    <small>ARCHITECTURE STUDIO</small>
+    <small>ARCHITECTURE + INTERIORS</small>
   </a>;
 }
 
@@ -29,7 +29,7 @@ export function Footer({studio}: {studio: Studio}) {
   return <footer className="site-footer">
     <div className="shell footer-inner">
       <Brand />
-      <span>{studio.location || "Architecture · Interiors · Adaptive reuse"}</span>
+      <span>{studio.location || "Architecture · Interiors · Master planning"}</span>
       <div className="footer-meta">
         <a className="plain-link" href="/studio-editor">Studio sign-in</a>
         <span className="developer-credit">Developed with &lt;3 by Amogh</span>

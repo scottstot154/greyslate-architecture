@@ -21,7 +21,11 @@ export default async function ProjectPage({params}: Params) {
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
   const updates = [...project.updates].sort((a, b) => b.date.localeCompare(a.date));
-  const details = {Category: project.category, Location: project.location, Stage: project.stage, Year: project.year, Scope: project.scope};
+  const details = {
+    Category: project.category, Location: project.location, Stage: project.stage, Year: project.year, Scope: project.scope,
+    ...(project.builtUpArea ? {"Built-up area": project.builtUpArea} : {}),
+    ...(project.credit ? {Credit: project.credit} : {}),
+  };
 
   return <>
     <Header/>
@@ -33,7 +37,6 @@ export default async function ProjectPage({params}: Params) {
       </div>
       <figure className="shell case-cover">
         <img src={project.cover.src} alt={project.cover.alt} fetchPriority="high"/>
-        <figcaption>{[project.cover.kind, project.cover.credit].filter(Boolean).join(" / ")}</figcaption>
       </figure>
       <section className="shell section case-story">
         <div><p className="eyebrow"><span/> THE PROJECT</p><h2>Design approach</h2>
@@ -51,8 +54,7 @@ export default async function ProjectPage({params}: Params) {
           {updates.map((update, index) => <article key={`${update.date}-${index}`} className="journal-row">
             <time dateTime={update.date}>{projectDate(update.date)}</time>
             <div><h3>{update.title}</h3><p>{update.note}</p></div>
-            {update.image && <figure className="journal-image"><img src={update.image.src} alt={update.image.alt} loading="lazy"/>
-              <figcaption>{[update.image.kind, update.image.credit].filter(Boolean).join(" / ")}</figcaption></figure>}
+            {update.image && <figure className="journal-image"><img src={update.image.src} alt={update.image.alt} loading="lazy"/></figure>}
           </article>)}
         </div>
       </section>}

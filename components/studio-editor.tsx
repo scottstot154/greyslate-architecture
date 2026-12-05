@@ -2,11 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { Plus, Trash2, Upload } from "lucide-react";
-import { categories, imageKinds, stages, type Photo, type Project, type ProjectEntry, type Studio } from "../lib/portfolio";
+import { categories, stages, type Photo, type Project, type ProjectEntry, type Studio } from "../lib/portfolio";
 
-const emptyPhoto: Photo = {src: "", alt: "", credit: "", kind: "Photograph"};
+const emptyPhoto: Photo = {src: "", alt: ""};
 const emptyProject: ProjectEntry = {
-  project: {slug: "", title: "", category: "Residential", stage: "Concept", location: "", year: "", scope: "", summary: "", story: "",
+  project: {slug: "", title: "", category: "Residential", stage: "Concept", location: "", year: "", scope: "", builtUpArea: "", credit: "", summary: "", story: "",
     cover: emptyPhoto, gallery: [], updates: [], featured: false, demo: false},
   published: false, updatedAt: null,
 };
@@ -57,12 +57,6 @@ function PhotoInput({title, photo, onChange, onUpload, required}: {
     </label>
     {status && <p role="status" className="form-note">{status}</p>}
     <label>Image description<input value={photo.alt} maxLength={200} onChange={(event) => onChange({...photo, alt: event.target.value})} required={required} disabled={busy}/></label>
-    <div className="form-grid">
-      <label>Credit<input value={photo.credit} maxLength={160} onChange={(event) => onChange({...photo, credit: event.target.value})} disabled={busy}/></label>
-      <label>Image type<select value={photo.kind} onChange={(event) => onChange({...photo, kind: event.target.value as Photo["kind"]})} disabled={busy}>
-        {imageKinds.map((kind) => <option key={kind}>{kind}</option>)}
-      </select></label>
-    </div>
   </fieldset>;
 }
 
@@ -105,6 +99,8 @@ function ProjectForm({entry, isNew, onSave, setSaving, onUpload, uploading, save
       </select></label>
       <label>City or region<input value={project.location} onChange={(e) => assign("location", e.target.value)} maxLength={100} required={published}/></label>
       <label>Year<input value={project.year} onChange={(e) => assign("year", e.target.value)} inputMode="numeric" pattern="[0-9]{4}" required={published}/></label>
+      <label>Built-up area<input value={project.builtUpArea} onChange={(e) => assign("builtUpArea", e.target.value)} placeholder="e.g. 4,500 sq ft" maxLength={80}/></label>
+      <label>Project credit (optional)<input value={project.credit} onChange={(e) => assign("credit", e.target.value)} placeholder="Photography, collaborators, or consultants" maxLength={200}/></label>
     </div>
     <label>Firm scope<input value={project.scope} onChange={(e) => assign("scope", e.target.value)} maxLength={160} required={published}/></label>
     <label>Summary<textarea rows={2} value={project.summary} onChange={(e) => assign("summary", e.target.value)} maxLength={350} required={published}/></label>
@@ -133,7 +129,7 @@ function ProjectForm({entry, isNew, onSave, setSaving, onUpload, uploading, save
           <label>Milestone<textarea rows={3} value={update.note} onChange={(e) => modify({note: e.target.value})} maxLength={1800} required={published}/></label>
           {update.image && <PhotoInput title="Update image" photo={update.image} onChange={(image) => modify({image})} onUpload={onUpload} required={published}/>}
           <div className="editor-actions">
-            <button className="button button-outline" type="button" onClick={() => modify({image: update.image ? undefined : {...emptyPhoto, kind: "Site photograph"}})}>
+            <button className="button button-outline" type="button" onClick={() => modify({image: update.image ? undefined : {...emptyPhoto}})}>
               {update.image ? "Remove update image" : "Add update image"}
             </button>
             <button className="icon-button" type="button" title="Remove update" aria-label={`Remove update ${index + 1}`}

@@ -5,9 +5,12 @@ import { projects, settings } from "../db/schema";
 import { defaultStudio, samples, type Project, type ProjectEntry, type Studio } from "./portfolio";
 
 function normalizeStoredProject(project: Project): Project {
-  return (project.category as string) === "Institutional"
-    ? {...project, category: "Hospitality"}
-    : project;
+  return {
+    ...project,
+    category: (project.category as string) === "Institutional" ? "Hospitality" : project.category,
+    builtUpArea: project.builtUpArea ?? "",
+    credit: project.credit ?? "",
+  };
 }
 
 export async function loadPortfolio() {

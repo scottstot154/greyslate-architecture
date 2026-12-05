@@ -2,7 +2,6 @@ import { z } from "zod";
 
 export const categories = ["Residential", "Commercial", "Hospitality", "Interiors", "Renovation", "Master Planning"] as const;
 export const stages = ["Concept", "Design Development", "Approvals", "Construction", "Completed"] as const;
-export const imageKinds = ["Photograph", "Site photograph", "Rendering", "Drawing"] as const;
 
 export const slugSchema = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const imageSource = z.string().max(500).refine((value) =>
@@ -13,8 +12,6 @@ const imageSource = z.string().max(500).refine((value) =>
 const draftImageSchema = z.object({
   src: z.union([z.literal(""), imageSource]),
   alt: z.string().trim().max(200),
-  credit: z.string().trim().max(160),
-  kind: z.enum(imageKinds),
 });
 export const imageSchema = draftImageSchema.extend({
   src: imageSource,
@@ -42,6 +39,8 @@ export const draftProjectSchema = z.object({
   location: z.string().trim().max(100),
   year: z.union([z.literal(""), year]),
   scope: z.string().trim().max(160),
+  builtUpArea: z.string().trim().max(80),
+  credit: z.string().trim().max(200),
   summary: z.string().trim().max(350),
   story: z.string().trim().max(5000),
   cover: draftImageSchema,
@@ -66,10 +65,6 @@ export const projectSchema = draftProjectSchema.extend({
   if (project.comparison && (project.category !== "Renovation" || project.stage !== "Completed")) {
     ctx.addIssue({ code: "custom", path: ["comparison"], message: "Before and after is only available for completed renovations." });
   }
-  if (project.comparison && !project.demo &&
-      [project.comparison.before, project.comparison.after].some((photo) => photo.kind !== "Photograph" && photo.kind !== "Site photograph")) {
-    ctx.addIssue({ code: "custom", path: ["comparison"], message: "A published comparison needs two photographs of the actual space." });
-  }
   if (project.comparison && project.comparison.before.src === project.comparison.after.src) {
     ctx.addIssue({ code: "custom", path: ["comparison"], message: "Use different before and after images." });
   }
@@ -90,13 +85,13 @@ export const defaultStudio: Studio = { email: "info@greyslate.co.in", location: 
 export const demoCredit = "AI-generated illustration";
 
 function sample(name: string, alt: string): Photo {
-  return { src: `/images/${name}.jpg`, alt, credit: demoCredit, kind: "Rendering" };
+  return { src: `/images/${name}.jpg`, alt };
 }
 
 export const samples: Project[] = [
   {
     slug: "courtyard-house", title: "Courtyard House", category: "Residential", stage: "Completed",
-    location: "Bengaluru", year: "2025", scope: "Architecture and interiors",
+    location: "Bengaluru", year: "2025", scope: "Architecture and interiors", builtUpArea: "", credit: demoCredit,
     summary: "A quiet family residence arranged around an existing tree and a series of shaded outdoor rooms.",
     story: "An existing tree became the starting point for the plan. Living spaces wrap around its canopy, with doors that open to a sheltered stone terrace. Board-formed concrete and timber give the house a simple material palette, while deep overhangs temper direct sun and monsoon rain.\n\nThe courtyard brings daylight and fresh air into the center of the house. Its edges offer places to sit, work or play at different times of day.",
     cover: sample("courtyard", "Concrete and timber residence framing a planted courtyard"),
@@ -105,7 +100,7 @@ export const samples: Project[] = [
   },
   {
     slug: "terracotta-works", title: "Terracotta Works", category: "Commercial", stage: "Completed",
-    location: "Bengaluru", year: "2025", scope: "Workplace architecture",
+    location: "Bengaluru", year: "2025", scope: "Workplace architecture", builtUpArea: "", credit: demoCredit,
     summary: "A workplace with a terracotta screen that shades meeting rooms and gives the street a distinct rhythm.",
     story: "Designed for a compact urban plot, the building sets out a simple distinction: active shared spaces face the street, while quieter work areas sit deeper in plan. A terra-cotta screen filters afternoon sun and gives the building a second layer of depth.\n\nAt street level, a recessed entrance creates a sheltered threshold between the city and the workplace.",
     cover: sample("terracotta", "Terracotta fins across a contemporary concrete workplace"),
@@ -113,7 +108,7 @@ export const samples: Project[] = [
   },
   {
     slug: "the-learning-court", title: "The Learning Court", category: "Hospitality", stage: "Construction",
-    location: "Mysuru", year: "2026", scope: "Campus architecture",
+    location: "Mysuru", year: "2026", scope: "Campus architecture", builtUpArea: "", credit: demoCredit,
     summary: "A learning pavilion that opens into a sequence of outdoor classrooms and shaded gathering spaces.",
     story: "The project uses the covered walkway as its organizing element. Rather than treating circulation as leftover space, the plan widens it in places for pin-up walls, group work and informal conversation. Brick and timber carry through from inside to out.",
     cover: sample("learning-court", "Brick learning pavilion with a timber roof under construction"),
@@ -126,7 +121,7 @@ export const samples: Project[] = [
   },
   {
     slug: "verandah-house", title: "Verandah House", category: "Renovation", stage: "Completed",
-    location: "Bengaluru", year: "2024", scope: "Adaptive reuse and interiors",
+    location: "Bengaluru", year: "2024", scope: "Adaptive reuse and interiors", builtUpArea: "", credit: demoCredit,
     summary: "A bungalow renovation that restores the timber roof and gives an overlooked living room a second life.",
     story: "The renovation started with a survey of what could stay. The timber trusses and shutters were repaired, the wall finishes were renewed, and the floor was repaired in a tone that picks up the original red-oxide palette.\n\nKeeping the plan largely intact made it possible to focus attention on daylight, cross-ventilation and the relationship between the room and its verandah.",
     cover: sample("verandah", "Renovated bungalow with exposed timber trusses and white walls"),

@@ -14,15 +14,14 @@ test("before and after only accepts distinct photographs on real, completed reno
     ...sample,
     demo: false,
     comparison: {
-      before: {...sample.comparison.before, kind: "Site photograph"},
-      after: {...sample.comparison.after, kind: "Photograph"},
+      before: sample.comparison.before,
+      after: sample.comparison.after,
     },
   };
   assert.equal(projectSchema.safeParse(valid).success, true);
   for (const invalid of [
     {...valid, stage: "Construction"},
     {...valid, category: "Residential"},
-    {...valid, comparison: sample.comparison},
     {...valid, comparison: {...valid.comparison, after: valid.comparison.before}},
   ]) assert.equal(projectSchema.safeParse(invalid).success, false);
 });
@@ -35,7 +34,7 @@ test("validates milestone dates, local image sources and studio inquiry email", 
 });
 
 test("an incomplete project can be saved as a draft but not published", () => {
-  const image = {src: "", alt: "", credit: "", kind: "Photograph"};
+  const image = {src: "", alt: ""};
   const draft = {
     ...samples[2], slug: "new-project", title: "New project", demo: false,
     location: "", year: "", scope: "", summary: "", story: "", cover: image,
