@@ -3,6 +3,7 @@ import ProjectBrowser from "../components/project-browser";
 import Contact from "../components/contact";
 import { loadPortfolio } from "../lib/project-store";
 import { projectDate } from "../lib/portfolio";
+import Motion from "../components/motion";
 
 export const dynamic = "force-dynamic";
 
@@ -10,11 +11,12 @@ export default async function Home() {
   const {projects, studio} = await loadPortfolio();
   const featured = projects.find((project) => project.featured) ?? projects[0];
   const updates = projects.flatMap((project) => project.updates.map((update) => ({project, update})))
-    .sort((a, b) => b.update.date.localeCompare(a.update.date)).slice(0, 3);
+    .sort((a, b) => b.update.date.localeCompare(a.update.date)).slice(0, 2);
 
   return <>
     <Header/>
     <main id="main">
+      <Motion/>
       <section className="hero" aria-labelledby="hero-title">
         {featured && <img className="hero-image" src={featured.cover.src} alt={featured.cover.alt} fetchPriority="high"/>}
         <div className="hero-shade"/>
@@ -32,7 +34,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="projects" className="shell section work-section" aria-labelledby="work-title">
+      <section id="projects" className="shell section work-section" aria-labelledby="work-title" data-reveal>
         <div className="section-heading">
           <div><p className="eyebrow"><span/> PORTFOLIO</p><h2 id="work-title">Selected work</h2></div>
           <p className="section-lede">Homes, workplaces and shared spaces. Explore completed projects and work in progress.</p>
@@ -41,7 +43,7 @@ export default async function Home() {
         {projects.some((project) => project.demo) && <p className="sample-note">Illustrative projects and AI-generated imagery for this preview.</p>}
       </section>
 
-      {updates.length > 0 && <section className="shell section journal-section" aria-labelledby="journal-title">
+      {updates.length > 0 && <section className="shell section journal-section" aria-labelledby="journal-title" data-reveal>
         <p className="eyebrow"><span/> PROJECT JOURNAL</p>
         <h2 id="journal-title">From the site</h2>
         <div className="journal-list">
@@ -53,7 +55,7 @@ export default async function Home() {
         </div>
       </section>}
 
-      <section id="studio" className="studio-section section">
+      <section id="studio" className="studio-section section" data-reveal>
         <div className="shell studio-grid">
           <div><p className="eyebrow"><span/> THE STUDIO</p><h2>About GreySlate</h2>
           <p className="section-lede">We design around the way people live, work and gather, with attention to what can be kept as well as what needs to change.</p></div>

@@ -16,7 +16,7 @@ export default function Contact({email}: {email: string}) {
     setCopied(false);
     if (email) window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
-  return <section id="contact" className="contact-section section">
+  return <section id="contact" className="contact-section section" data-reveal>
     <div className="shell contact-grid">
       <div>
         <p className="eyebrow"><span/> CONTACT</p>

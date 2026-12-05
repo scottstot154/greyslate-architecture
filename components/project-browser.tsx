@@ -29,16 +29,16 @@ export default function ProjectBrowser({projects}: {projects: Project[]}) {
     <p className="sr-only" role="status">{visible.length} {visible.length === 1 ? "project" : "projects"} shown</p>
     {visible.length ? <div className="project-grid">
       {visible.map((project) => (
-        <article key={project.slug} className="project-tile">
+        <article key={project.slug} className="project-tile" data-reveal>
           <a href={`/projects/${project.slug}`}>
             <div className="tile-image">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={project.cover.src} alt={project.cover.alt} loading="lazy" decoding="async"/>
-              <span className={`stage-badge ${project.stage === "Completed" ? "complete" : "ongoing"}`}>{project.stage}</span>
             </div>
-            <p className="tile-meta">{project.category} <span aria-hidden="true">/</span> {project.location}</p>
-            <h3>{project.title}</h3>
-            <p className="tile-description">{project.summary}</p>
+            <div className="tile-copy">
+              <h3>{project.title}</h3>
+              <p className="tile-meta">{project.category} <span aria-hidden="true">/</span> {project.location}</p>
+            </div>
           </a>
         </article>
       ))}
