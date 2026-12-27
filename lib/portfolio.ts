@@ -40,6 +40,7 @@ export const draftProjectSchema = z.object({
   year: z.union([z.literal(""), year]),
   scope: z.string().trim().max(160),
   builtUpArea: z.string().trim().max(80),
+  displayOrder: z.number().int().min(1).max(9999).optional(),
   credit: z.string().trim().max(200),
   summary: z.string().trim().max(350),
   story: z.string().trim().max(5000),

@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { Mail } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { Mail, X } from "lucide-react";
 import { categories } from "../lib/portfolio";
 
+const inquiryCategories = categories.filter(category => category !== "Renovation");
+
 export default function Contact({email}: {email: string}) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -16,20 +19,25 @@ export default function Contact({email}: {email: string}) {
     setCopied(false);
     if (email) window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
-  return <section id="contact" className="contact-section section" data-reveal>
-    <div className="shell contact-grid">
-      <div>
-        <p className="eyebrow"><span/> CONTACT</p>
-        <h2>Tell us what you’re planning.</h2>
-        <p className="section-lede">Whether you have a site in mind or are still working out the brief, we’d be glad to hear from you.</p>
-        {email && <a className="email-link" href={`mailto:${email}`}><Mail size={18}/> {email}</a>}
-      </div>
-      <form className="inquiry-form" onSubmit={submit}>
+  return <>
+    <button className="button button-dark" type="button" onClick={() => dialog.current?.showModal()}>Start a project</button>
+    <dialog className="contact-dialog" ref={dialog} aria-labelledby="contact-dialog-title" onClick={(event) => {
+      if (event.target === event.currentTarget) event.currentTarget.close();
+    }}>
+      <div className="contact-dialog-panel">
+        <button className="dialog-close" type="button" onClick={() => dialog.current?.close()} aria-label="Close contact form"><X/></button>
+        <div className="contact-dialog-intro">
+          <p className="eyebrow"><span/> CONTACT</p>
+          <h2 id="contact-dialog-title">Tell us what you’re planning.</h2>
+          <p className="section-lede">Whether you have a site in mind or are still working out the brief, we’d be glad to hear from you.</p>
+          {email && <a className="email-link" href={`mailto:${email}`}><Mail size={18}/> {email}</a>}
+        </div>
+        <form className="inquiry-form" onSubmit={submit}>
         <div className="form-grid">
           <label>Your name<input name="name" autoComplete="name" maxLength={100} required/></label>
           <label>Email<input type="email" name="email" autoComplete="email" required/></label>
           <label>Project category<select name="type" defaultValue="" required><option value="" disabled>Select category</option>
-            {categories.map((category) => <option key={category}>{category}</option>)}<option>Not sure yet</option>
+            {inquiryCategories.map((category) => <option key={category}>{category}</option>)}<option>Not sure yet</option>
           </select></label>
           <label>Project location<input name="location" maxLength={160} placeholder="City or region"/></label>
         </div>
@@ -42,7 +50,8 @@ export default function Contact({email}: {email: string}) {
             try {await navigator.clipboard.writeText(draft); setCopied(true);} catch {setCopied(false);}
           }}>{copied ? "Copied" : "Copy draft"}</button>
         </div>}
-      </form>
-    </div>
-  </section>;
+        </form>
+      </div>
+    </dialog>
+  </>;
 }

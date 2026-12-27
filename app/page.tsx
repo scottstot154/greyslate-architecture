@@ -1,70 +1,111 @@
-import { Header, Footer } from "../components/brand";
-import ProjectBrowser from "../components/project-browser";
+import { Header, Footer, Wordmark } from "../components/brand";
 import Contact from "../components/contact";
-import { loadPortfolio } from "../lib/project-store";
-import { projectDate } from "../lib/portfolio";
+import DesignStudy from "../components/design-study";
+import DrawingSheet from "../components/drawing-sheet";
 import Motion from "../components/motion";
+import HeroNavigation from "../components/hero-navigation";
+import SpatialStudy from "../components/spatial-study";
+import { loadPortfolio } from "../lib/project-store";
 
 export const dynamic = "force-dynamic";
 
+const principles = [
+  {
+    title: "Observe",
+    copy: "Every project begins with understanding its surroundings, the brief and the people it is intended for.",
+  },
+  {
+    title: "Explore",
+    copy: "We work through drawings, models and iterations, allowing ideas to develop rather than beginning with a predetermined form.",
+  },
+  {
+    title: "Resolve",
+    copy: "We bring together spatial intent, material, structure and the practicalities of construction.",
+  },
+  {
+    title: "Realise",
+    copy: "We remain involved as drawings translate into built spaces, working closely with the people who make them.",
+  },
+] as const;
+
+function AmbientLines() {
+  return <svg className="ambient-lines ambient-lines-dark" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g className="ambient-construction">
+      <path d="M76 138H1364M76 450H1364M76 762H1364"/>
+      <path d="M214 70V830M720 70V830M1226 70V830"/>
+    </g>
+    <g className="ambient-drawing ambient-drawing-a">
+      <path d="M118 676V336H430V676M430 472H652V676M92 676H688"/>
+      <path d="M148 336H460M400 472H682M202 676V532H336V676"/>
+    </g>
+    <g className="ambient-drawing ambient-drawing-b">
+      <path d="M818 188H1286V632H818ZM972 188V404H818M972 342H1128V188M1128 188V632M1128 466H1286"/>
+      <path d="M818 684H1286M818 670V698M1286 670V698"/>
+      <circle cx="1036" cy="530" r="58"/>
+    </g>
+  </svg>;
+}
+
 export default async function Home() {
-  const {projects, studio} = await loadPortfolio();
-  const featured = projects.find((project) => project.featured) ?? projects[0];
-  const updates = projects.flatMap((project) => project.updates.map((update) => ({project, update})))
-    .sort((a, b) => b.update.date.localeCompare(a.update.date)).slice(0, 2);
+  const {studio} = await loadPortfolio();
 
   return <>
-    <Header/>
-    <main id="main">
+    <Header home/>
+    <HeroNavigation/>
+    <main id="main" className="editorial-home">
+      <section className="manifesto-hero" aria-label="GreySlate Architecture and Interiors">
+        <SpatialStudy/>
+        <div className="hero-brand">
+          <Wordmark/>
+        </div>
+      </section>
+
       <Motion/>
-      <section className="hero" aria-labelledby="hero-title">
-        {featured && <img className="hero-image" src={featured.cover.src} alt={featured.cover.alt} fetchPriority="high"/>}
-        <div className="hero-shade"/>
-        <div className="shell hero-inner">
-          <div className="hero-copy">
-            <h1 id="hero-title">GreySlate<br/>Architecture</h1>
-            <p>Architecture, interiors and master planning, from the first sketch to the finished space.</p>
-            <a className="button button-primary" href="#projects">Explore projects</a>
+      <section className="beliefs" aria-labelledby="beliefs-title">
+        <div className="shell">
+          <h1 id="beliefs-title">How we work</h1>
+          <div className="belief-list">
+            {principles.map(({title, copy}, index) => <article key={title} data-reveal>
+              <DesignStudy study={title}/>
+              <div>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h2>{title}</h2>
+                <p>{copy}</p>
+              </div>
+            </article>)}
           </div>
-          {featured && <a className="hero-caption" href={`/projects/${featured.slug}`}>
-            <span>{featured.demo ? "ILLUSTRATIVE PROJECT" : "FEATURED PROJECT"}</span>
-            <strong>{featured.title}</strong>
-            <span>{featured.category} / {featured.location}</span>
-          </a>}
         </div>
       </section>
 
-      <section id="projects" className="shell section work-section" aria-labelledby="work-title" data-reveal>
-        <div className="section-heading">
-          <div><p className="eyebrow"><span/> PORTFOLIO</p><h2 id="work-title">Selected work</h2></div>
-          <p className="section-lede">Homes, workplaces and shared spaces. Explore completed projects and work in progress.</p>
+      <section className="working-drawings" aria-labelledby="drawings-title" data-reveal>
+        <div className="shell drawings-heading">
+          <p>Working drawings</p>
+          <h2 id="drawings-title">On the drawing table</h2>
+          <span>We draw a space from above, cut through it and zoom in on the joints. Each view answers a different question for the people building it.</span>
         </div>
-        <ProjectBrowser projects={projects}/>
-        {projects.some((project) => project.demo) && <p className="sample-note">Illustrative projects and AI-generated imagery for this preview.</p>}
-      </section>
-
-      {updates.length > 0 && <section className="shell section journal-section" aria-labelledby="journal-title" data-reveal>
-        <p className="eyebrow"><span/> PROJECT JOURNAL</p>
-        <h2 id="journal-title">From the site</h2>
-        <div className="journal-list">
-          {updates.map(({project, update}, index) => <article className="journal-row" key={`${project.slug}-${update.date}-${index}`}>
-            <time dateTime={update.date}>{projectDate(update.date)}</time>
-            <div><a className="plain-link" href={`/projects/${project.slug}#progress`}><h3>{update.title}</h3></a>
-            <p>{update.note}</p></div><span>{project.title}</span>
-          </article>)}
-        </div>
-      </section>}
-
-      <section id="studio" className="studio-section section" data-reveal>
-        <div className="shell studio-grid">
-          <div><p className="eyebrow"><span/> THE STUDIO</p><h2>About GreySlate</h2>
-          <p className="section-lede">We design around the way people live, work and gather, with attention to what can be kept as well as what needs to change.</p></div>
-          <ul className="services-list">
-            <li>Architecture</li><li>Interior design</li><li>Renovation &amp; adaptive reuse</li><li>Master planning</li>
-          </ul>
+        <div className="shell drawing-stack">
+          <DrawingSheet drawing="plan" label="Plan study"/>
+          <DrawingSheet drawing="section" label="Section study"/>
+          <DrawingSheet drawing="joint" label="Construction detail"/>
         </div>
       </section>
-      <Contact email={studio.email}/>
+
+      <section id="studio" className="studio-statement" aria-labelledby="studio-title" data-reveal>
+        <AmbientLines/>
+        <div className="shell">
+          <h2 id="studio-title">Introduction to the practice</h2>
+          <p className="studio-intro">GreySlate is a young, independent architecture and design practice based in Bengaluru, working across architecture, interiors and master planning.</p>
+          <p>Our approach is exploratory and collaborative, with an interest in spatial planning, materiality and the way buildings are put together. We work across scales and typologies, allowing the requirements of each project to inform its design.</p>
+        </div>
+      </section>
+
+      <section id="contact" className="conversation" data-reveal>
+        <div className="shell conversation-inner">
+          <p>Start a conversation</p>
+          <h2>What would you love to make room for?</h2>
+          <div><Contact email={studio.email}/><a className="button button-outline" href="/projects">See our work</a></div>
+        </div>
+      </section>
     </main>
     <Footer studio={studio}/>
   </>;

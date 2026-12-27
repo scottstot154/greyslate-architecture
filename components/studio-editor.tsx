@@ -100,6 +100,7 @@ function ProjectForm({entry, isNew, onSave, setSaving, onUpload, uploading, save
       <label>City or region<input value={project.location} onChange={(e) => assign("location", e.target.value)} maxLength={100} required={published}/></label>
       <label>Year<input value={project.year} onChange={(e) => assign("year", e.target.value)} inputMode="numeric" pattern="[0-9]{4}" required={published}/></label>
       <label>Built-up area<input value={project.builtUpArea} onChange={(e) => assign("builtUpArea", e.target.value)} placeholder="e.g. 4,500 sq ft" maxLength={80}/></label>
+      <label>Portfolio position<input type="number" min={1} max={9999} step={1} value={project.displayOrder ?? ""} placeholder="Unnumbered" onChange={(e) => assign("displayOrder", e.target.value === "" ? undefined : Number(e.target.value))}/><small>Lower numbers appear first.</small></label>
       <label>Project credit (optional)<input value={project.credit} onChange={(e) => assign("credit", e.target.value)} placeholder="Photography, collaborators, or consultants" maxLength={200}/></label>
     </div>
     <label>Firm scope<input value={project.scope} onChange={(e) => assign("scope", e.target.value)} maxLength={160} required={published}/></label>

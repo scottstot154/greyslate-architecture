@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ArrowUpLeft } from "lucide-react";
 import { Header, Footer } from "../../../components/brand";
 import ProjectGallery from "../../../components/project-gallery";
 import { loadPortfolio } from "../../../lib/project-store";
@@ -22,31 +23,29 @@ export default async function ProjectPage({params}: Params) {
   if (!project) notFound();
   const updates = [...project.updates].sort((a, b) => b.date.localeCompare(a.date));
   const details = {
-    Category: project.category, Location: project.location, Stage: project.stage, Year: project.year, Scope: project.scope,
+    "Project name": project.title,
+    Year: project.year,
     ...(project.builtUpArea ? {"Built-up area": project.builtUpArea} : {}),
+    Location: project.location,
+    Typology: project.category,
     ...(project.credit ? {Credit: project.credit} : {}),
   };
 
   return <>
     <Header/>
     <main id="main" className="case-page">
-      <div className="shell case-intro">
-        <a className="plain-link" href="/#projects">All projects</a>
-        <p className="eyebrow"><span/> {project.demo ? "ILLUSTRATIVE PROJECT" : project.category}</p>
-        <h1>{project.title}</h1><p className="section-lede">{project.summary}</p>
-      </div>
-      <figure className="shell case-cover">
-        <img src={project.cover.src} alt={project.cover.alt} fetchPriority="high"/>
-      </figure>
-      <section className="shell section case-story">
-        <div><p className="eyebrow"><span/> THE PROJECT</p><h2>Design approach</h2>
-          {project.story.split(/\n\s*\n/).map((part, i) => <p key={i}>{part}</p>)}
+      <section className="shell case-opening">
+        <div className="case-copy">
+          <a className="case-back" href="/projects" aria-label="Back to portfolio" title="Back to portfolio"><ArrowUpLeft/></a>
+          <dl>{Object.entries(details).map(([label, value]) => <div key={label}><dt>{label}:</dt><dd>{value}</dd></div>)}</dl>
+          <div className="case-description"><p>{project.summary}</p>
+            {project.story.split(/\n\s*\n/).map((part, i) => <p key={i}>{part}</p>)}
+          </div>
         </div>
-        <dl>{Object.entries(details).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <figure className="case-cover"><img src={project.cover.src} alt={project.cover.alt} fetchPriority="high"/></figure>
       </section>
       {project.gallery.length > 0 && <section className="shell section case-gallery">
-        <p className="eyebrow"><span/> IN IMAGES</p><h2>Project gallery</h2>
-        <ProjectGallery photos={[project.cover, ...project.gallery]}/>
+        <ProjectGallery photos={project.gallery}/>
       </section>}
       {updates.length > 0 && <section id="progress" className="shell section journal-section">
         <p className="eyebrow"><span/> PROJECT JOURNAL</p><h2>Progress updates</h2>
@@ -54,11 +53,12 @@ export default async function ProjectPage({params}: Params) {
           {updates.map((update, index) => <article key={`${update.date}-${index}`} className="journal-row">
             <time dateTime={update.date}>{projectDate(update.date)}</time>
             <div><h3>{update.title}</h3><p>{update.note}</p></div>
-            {update.image && <figure className="journal-image"><img src={update.image.src} alt={update.image.alt} loading="lazy"/></figure>}
+            {update.image && <figure className="journal-image"><img src={update.image.src} alt={update.image.alt} loading="lazy"/>
+            </figure>}
           </article>)}
         </div>
       </section>}
-      <div className="shell case-cta"><a className="button button-outline" href="/#projects">Browse all projects</a>
+      <div className="shell case-cta"><a className="button button-outline" href="/projects">Browse all projects</a>
         <a className="button button-primary" href="/#contact">Discuss your project</a></div>
     </main>
     <Footer studio={studio}/>

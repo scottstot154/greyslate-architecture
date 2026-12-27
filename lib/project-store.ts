@@ -16,7 +16,8 @@ function normalizeStoredProject(project: Project): Project {
 export async function loadPortfolio() {
   const [stored, studio] = await Promise.all([loadEntries(), loadStudio()]);
   const visible = stored.filter((item) => item.published && (studio.showSamples || !item.project.demo));
-  return { studio, projects: visible.map((item) => item.project) };
+  return { studio, projects: visible.map((item) => item.project).sort((a, b) =>
+    (a.displayOrder ?? Infinity) - (b.displayOrder ?? Infinity) || 0) };
 }
 
 export async function loadEntries(): Promise<ProjectEntry[]> {
